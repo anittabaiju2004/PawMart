@@ -1,0 +1,100 @@
+{% extends 'index.html' %}
+
+{% block content %}
+
+<style>
+    #registration-form .form-control {
+        min-height: 52px;
+    }
+
+    #registration-form textarea.form-control {
+        min-height: 120px;
+    }
+</style>
+
+<div class="container-fluid mt-5 mb-5 px-4 px-lg-5">
+
+    <h2 class="text-center">Create Your PawMart Account</h2>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form id="registration-form" method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control"
+                       placeholder="Enter password" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password"
+                       class="form-control"
+                       placeholder="Confirm password" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Mobile</label>
+                <input type="text" name="mobile" class="form-control"
+                       maxlength="10" placeholder="Enter mobile number" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Gender</label>
+                <select name="gender" class="form-control" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" class="form-control" required>
+            </div>
+
+            <div class="col-12 mb-3">
+                <label>Address</label>
+                <textarea name="address" class="form-control"
+                          placeholder="Enter your address" required></textarea>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Profile Picture</label>
+                <input type="file" name="profile_pic"
+                       class="form-control" accept="image/*" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Register
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
