@@ -1,100 +1,274 @@
 {% extends 'index.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
 
 {% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-shell">
 
-<style>
-    #registration-form .form-control {
-        min-height: 52px;
-    }
+            <!-- ===== Left: showcase ===== -->
+            <aside class="auth-visual"
+                style="--auth-img: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1000&auto=format&fit=crop');">
+                <a href="{% url 'index' %}" class="auth-brand">
+                    <span class="mark"><i class="fas fa-paw"></i></span>
+                    <span>Paw<b>Mart</b></span>
+                </a>
 
-    #registration-form textarea.form-control {
-        min-height: 120px;
-    }
-</style>
+                <span class="kicker">Join the family</span>
+                <h2>Your new best friend is <span>waiting for you.</span></h2>
+                <p>Create a free account to adopt pets, track your requests and shop for pet supplies.</p>
 
-<div class="container-fluid mt-5 mb-5 px-4 px-lg-5">
+                <ul class="auth-perks">
+                    <li>
+                        <span class="ic"><i class="fas fa-envelope-circle-check"></i></span>
+                        <div><strong>Instant welcome email</strong><span>Sent to you as soon as you sign up</span></div>
+                    </li>
+                    <li>
+                        <span class="ic"><i class="fas fa-route"></i></span>
+                        <div><strong>Track every adoption</strong><span>Live status updates on your dashboard</span></div>
+                    </li>
+                    <li>
+                        <span class="ic"><i class="fas fa-bag-shopping"></i></span>
+                        <div><strong>Trusted pet store</strong><span>Cart, secure checkout &amp; order tracking</span></div>
+                    </li>
+                </ul>
 
-    <h2 class="text-center">Create Your PawMart Account</h2>
+                <div class="auth-quote">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
+                    <div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        “Adopting Bruno through PawMart was so simple and stress-free.”
+                        <strong>Anjali R. — Pet parent</strong>
+                    </div>
+                </div>
+            </aside>
 
-    <!-- Messages -->
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
+            <!-- ===== Right: form ===== -->
+            <div class="auth-form">
+                <span class="kicker">Create account</span>
+                <h1>Register with <span>PawMart</span></h1>
+                <p class="lead-sub">It takes less than a minute. All fields are required.</p>
 
-    <form id="registration-form" method="POST" enctype="multipart/form-data">
+                <form id="registration-form" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
 
-        {% csrf_token %}
+                    <!-- Step 1 -->
+                    <div class="step-label"><span class="num">1</span> Account details</div>
+                    <div class="row g-3 mb-2">
+                        <div class="col-12">
+                            <div class="pm-field mb-0">
+                                <label for="name">Full name</label>
+                                <div class="pm-input">
+                                    <i class="fas fa-user lead-ic"></i>
+                                    <input type="text" id="name" name="name" placeholder="e.g. Anjali Raj"
+                                        value="{{ request.POST.name|default:'' }}" autocomplete="name" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+                                <label for="email">Email address</label>
+                                <div class="pm-input">
+                                    <i class="fas fa-envelope lead-ic"></i>
+                                    <input type="email" id="email" name="email" placeholder="you@example.com"
+                                        value="{{ request.POST.email|default:'' }}" autocomplete="email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+                                <label for="mobile">Mobile number</label>
+                                <div class="pm-input">
+                                    <i class="fas fa-mobile-screen lead-ic"></i>
+                                    <input type="tel" id="mobile" name="mobile" placeholder="10-digit number"
+                                        maxlength="10" pattern="[0-9]{10}" inputmode="numeric"
+                                        value="{{ request.POST.mobile|default:'' }}" autocomplete="tel" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+                                <label for="password">Password</label>
+                                <div class="pm-input">
+                                    <i class="fas fa-lock lead-ic"></i>
+                                    <input type="password" id="password" name="password" placeholder="Min. 8 characters"
+                                        minlength="8" autocomplete="new-password" required>
+                                    <button type="button" class="eye" data-target="password" aria-label="Show password"><i class="far fa-eye"></i></button>
+                                </div>
+                                <div class="strength" id="strength"><span></span><span></span><span></span><span></span></div>
+                                <div class="strength-text" id="strengthText"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+                                <label for="confirm_password">Confirm password</label>
+                                <div class="pm-input">
+                                    <i class="fas fa-lock lead-ic"></i>
+                                    <input type="password" id="confirm_password" name="confirm_password"
+                                        placeholder="Re-enter password" autocomplete="new-password" required>
+                                    <button type="button" class="eye" data-target="confirm_password" aria-label="Show password"><i class="far fa-eye"></i></button>
+                                </div>
+                                <div class="match-text" id="matchText"></div>
+                            </div>
+                        </div>
+                    </div>
 
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label>Name</label>
-                <input type="text" name="name" class="form-control"
-                       placeholder="Enter your name" required>
-            </div>
+                    <!-- Step 2 -->
+                    <div class="step-label mt-3"><span class="num">2</span> Personal details</div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+                                <label>Gender</label>
+                                <div class="chip-group">
+                                    <input type="radio" id="g-male" name="gender" value="Male" required {% if request.POST.gender == 'Male' %}checked{% endif %}>
+                                    <label for="g-male"><i class="fas fa-mars"></i> Male</label>
+                                    <input type="radio" id="g-female" name="gender" value="Female" {% if request.POST.gender == 'Female' %}checked{% endif %}>
+                                    <label for="g-female"><i class="fas fa-venus"></i> Female</label>
+                                    <input type="radio" id="g-other" name="gender" value="Other" {% if request.POST.gender == 'Other' %}checked{% endif %}>
+                                    <label for="g-other">Other</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+                                <label for="dob">Date of birth</label>
+                                <div class="pm-input">
+                                    <i class="fas fa-calendar-days lead-ic"></i>
+                                    <input type="date" id="dob" name="dob" max="{% now 'Y-m-d' %}"
+                                        value="{{ request.POST.dob|default:'' }}" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="pm-field mb-0">
+                                <label for="address">Address</label>
+                                <div class="pm-input textarea">
+                                    <i class="fas fa-location-dot lead-ic"></i>
+                                    <textarea id="address" name="address" placeholder="House name, street, city, PIN code"
+                                        autocomplete="street-address" required>{{ request.POST.address|default:'' }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="pm-field mb-0">
+                                <label>Profile picture</label>
+                                <label class="pm-upload" id="uploadBox" for="profile_pic">
+                                    <span class="thumb" id="picPreview"><i class="fas fa-camera"></i></span>
+                                    <span>
+                                        <strong id="picName">Upload your photo</strong>
+                                        <small>JPG or PNG. Click to browse or drag a file here.</small>
+                                    </span>
+                                    <span class="browse">Browse</span>
+                                    <input type="file" id="profile_pic" name="profile_pic" accept="image/*" required>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="pm-check">
+                                <input type="checkbox" required>
+                                <span>I agree to PawMart's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+                            </label>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn-auth" id="submitBtn">
+                                Create my account <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
 
-            <div class="col-md-6 mb-3">
-                <label>Email</label>
-                <input type="email" name="email" class="form-control"
-                       placeholder="Enter your email" required>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Password</label>
-                <input type="password" name="password" class="form-control"
-                       placeholder="Enter password" required>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Confirm Password</label>
-                <input type="password" name="confirm_password"
-                       class="form-control"
-                       placeholder="Confirm password" required>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Mobile</label>
-                <input type="text" name="mobile" class="form-control"
-                       maxlength="10" placeholder="Enter mobile number" required>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Gender</label>
-                <select name="gender" class="form-control" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Date of Birth</label>
-                <input type="date" name="dob" class="form-control" required>
-            </div>
-
-            <div class="col-12 mb-3">
-                <label>Address</label>
-                <textarea name="address" class="form-control"
-                          placeholder="Enter your address" required></textarea>
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label>Profile Picture</label>
-                <input type="file" name="profile_pic"
-                       class="form-control" accept="image/*" required>
+                <div class="auth-divider">or</div>
+                <p class="auth-alt mb-0">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+                <div class="secure-note"><i class="fas fa-shield-halved"></i> Your password is encrypted and never shared.</div>
             </div>
         </div>
+    </div>
+</section>
 
-        <button type="submit" class="btn btn-primary w-100">
-            Register
-        </button>
+<script>
+    (function () {
+        // Show / hide password
+        document.querySelectorAll('.eye').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var input = document.getElementById(btn.dataset.target);
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.innerHTML = show ? '<i class="far fa-eye-slash"></i>' : '<i class="far fa-eye"></i>';
+            });
+        });
 
-    </form>
+        // Password strength + match
+        var pwd = document.getElementById('password');
+        var cpwd = document.getElementById('confirm_password');
+        var bars = document.querySelectorAll('#strength span');
+        var sText = document.getElementById('strengthText');
+        var mText = document.getElementById('matchText');
+        var levels = [
+            { label: 'Too weak', color: '#e5484d' },
+            { label: 'Weak', color: '#f05a24' },
+            { label: 'Good', color: '#d4a017' },
+            { label: 'Strong', color: '#1fb57a' }
+        ];
+        function score(v) {
+            var s = 0;
+            if (v.length >= 8) s++;
+            if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+            if (/\d/.test(v)) s++;
+            if (/[^A-Za-z0-9]/.test(v)) s++;
+            return s;
+        }
+        function checkMatch() {
+            if (!cpwd.value) { mText.textContent = ''; return; }
+            var ok = cpwd.value === pwd.value;
+            mText.textContent = ok ? '✓ Passwords match' : '✗ Passwords do not match';
+            mText.style.color = ok ? '#1fb57a' : '#e5484d';
+        }
+        pwd.addEventListener('input', function () {
+            var v = pwd.value, s = score(v);
+            bars.forEach(function (b, i) { b.style.background = v && i < Math.max(s, 1) ? levels[Math.max(s, 1) - 1].color : ''; });
+            sText.textContent = v ? (v.length < 8 ? 'Use at least 8 characters' : levels[Math.max(s, 1) - 1].label + ' password') : '';
+            checkMatch();
+        });
+        cpwd.addEventListener('input', checkMatch);
 
-</div>
+        // Mobile: digits only
+        var mobile = document.getElementById('mobile');
+        mobile.addEventListener('input', function () { mobile.value = mobile.value.replace(/\D/g, '').slice(0, 10); });
 
+        // Profile picture preview + drag & drop
+        var fileInput = document.getElementById('profile_pic');
+        var box = document.getElementById('uploadBox');
+        function preview(file) {
+            if (!file) return;
+            document.getElementById('picName').textContent = file.name;
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('picPreview').innerHTML = '<img src="' + e.target.result + '" alt="">';
+            };
+            reader.readAsDataURL(file);
+        }
+        fileInput.addEventListener('change', function () { preview(fileInput.files[0]); });
+        ['dragenter', 'dragover'].forEach(function (ev) {
+            box.addEventListener(ev, function (e) { e.preventDefault(); box.classList.add('drag'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+            box.addEventListener(ev, function (e) { e.preventDefault(); box.classList.remove('drag'); });
+        });
+        box.addEventListener('drop', function (e) {
+            if (e.dataTransfer.files.length) { fileInput.files = e.dataTransfer.files; preview(fileInput.files[0]); }
+        });
+
+        // Block submit if passwords differ, show loading state
+        document.getElementById('registration-form').addEventListener('submit', function (e) {
+            if (pwd.value !== cpwd.value) { e.preventDefault(); cpwd.focus(); checkMatch(); return; }
+            var btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Creating account...';
+        });
+    })();
+</script>
 {% endblock %}

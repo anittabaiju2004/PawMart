@@ -1,0 +1,101 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-shell compact">
+
+            <!-- ===== Left: showcase ===== -->
+            <aside class="auth-visual"
+                style="--auth-img: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1000&auto=format&fit=crop');">
+                <a href="{% url 'index' %}" class="auth-brand">
+                    <span class="mark"><i class="fas fa-paw"></i></span>
+                    <span>Paw<b>Mart</b></span>
+                </a>
+
+                <span class="kicker">Welcome back</span>
+                <h2>Good to see you <span>again!</span></h2>
+                <p>Log in to see your adoption requests, orders and messages.</p>
+
+                <ul class="auth-perks">
+                    <li>
+                        <span class="ic"><i class="fas fa-gauge-high"></i></span>
+                        <div><strong>Personal dashboard</strong><span>Everything in one place</span></div>
+                    </li>
+                    <li>
+                        <span class="ic"><i class="fas fa-bell"></i></span>
+                        <div><strong>Live notifications</strong><span>Know the moment your status changes</span></div>
+                    </li>
+                    <li>
+                        <span class="ic"><i class="fas fa-user-shield"></i></span>
+                        <div><strong>One login for everyone</strong><span>Adopters and admins sign in here</span></div>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- ===== Right: form ===== -->
+            <div class="auth-form">
+                <span class="kicker">Sign in</span>
+                <h1>Login to <span>PawMart</span></h1>
+                <p class="lead-sub">Enter your registered email and password.</p>
+
+                <form method="POST" id="login-form">
+                    {% csrf_token %}
+
+                    <div class="pm-field">
+                        <label for="email">Email address</label>
+                        <div class="pm-input">
+                            <i class="fas fa-envelope lead-ic"></i>
+                            <input type="email" id="email" name="email" placeholder="you@example.com"
+                                value="{{ request.POST.email|default:'' }}" autocomplete="email" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="pm-field">
+                        <label for="password">Password</label>
+                        <div class="pm-input">
+                            <i class="fas fa-lock lead-ic"></i>
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                autocomplete="current-password" required>
+                            <button type="button" class="eye" data-target="password" aria-label="Show password"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-auth mt-2" id="loginBtn">
+                        Login <i class="fas fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <div class="auth-divider">New to PawMart?</div>
+                <a href="{% url 'register' %}" class="btn-outline-charcoal w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                    <i class="fas fa-user-plus"></i> Create a free account
+                </a>
+                <div class="secure-note"><i class="fas fa-shield-halved"></i> Protected by encrypted login.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        document.querySelectorAll('.eye').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var input = document.getElementById(btn.dataset.target);
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.innerHTML = show ? '<i class="far fa-eye-slash"></i>' : '<i class="far fa-eye"></i>';
+            });
+        });
+        document.getElementById('login-form').addEventListener('submit', function () {
+            var btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Signing in...';
+        });
+    })();
+</script>
+{% endblock %}

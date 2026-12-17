@@ -1,5 +1,10 @@
-from django.shortcuts import render
-
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.contrib.auth.hashers import check_password,make_password
+from .models import *
+from django.core.mail import send_mail
+from django.conf import settings
+from datetime import date
 # Create your views here.
 
 #Index page view
@@ -11,13 +16,7 @@ def about(request):
     return render(request, 'about.html')
 
 #Register page view
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.core.mail import send_mail
-from django.conf import settings
-from django.contrib.auth.hashers import make_password
-from datetime import date
-from .models import tbl_register
+
 
 
 def register(request):
@@ -169,3 +168,77 @@ def register(request):
                 messages.error(request, "Invalid date of birth.")
 
     return render(request, 'register.html')
+
+
+#Login View
+def login(request):
+
+    if request.method == 'POST':
+
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+
+        # Check Admin Table
+        admin = tbl_admin.objects.filter(email__iexact=email).first()
+
+        if admin:
+
+            if check_password(password, admin.password):
+
+                request.session['admin_id'] = admin.id
+                request.session['admin_name'] = admin.name
+                request.session['role'] = 'admin'
+
+                return redirect('dashboard')
+
+            else:
+                messages.error(request, "Invalid password.")
+
+        else:
+
+            # Check User Table
+            user = tbl_register.objects.filter(email__iexact=email).first()
+
+            if user:
+
+                if check_password(password, user.password):
+
+                    if user.status == 'active':
+
+                        request.session['user_id'] = user.id
+                        request.session['user_name'] = user.name
+                        request.session['role'] = 'user'
+
+                        return redirect('dashboard')
+
+                    else:
+                        messages.error(request, "Your account is inactive.")
+
+                else:
+                    messages.error(request, "Invalid password.")
+
+            else:
+                messages.error(request, "Email does not exist.")
+
+    return render(request, 'login.html')
+
+#Dashboard view
+
+def dashboard(request):
+
+    role = request.session.get('role')
+
+    if role == 'admin' and 'admin_id' in request.session:
+        return render(request, 'admin/admin_index.html')
+
+    elif role == 'user' and 'user_id' in request.session:
+        return render(request, 'user/user_index.html')
+
+    else:
+        return redirect('login')
+
+
+#Logout view
+def logout(request):
+    request.session.flush()
+    return redirect('login')
