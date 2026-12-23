@@ -1,0 +1,185 @@
+
+{% extends 'admin/admin_index.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Approved Seller Requests</h2>
+    <p>Review approved seller registrations.</p>
+
+    {% if sellers %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Profile</th>
+                    <th>Seller Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Shop Name</th>
+                    <th>Shop Address</th>
+                    <th>Shop Proof</th>
+                    <th>Registered Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for seller in sellers %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        {% if seller.profile_image %}
+                        <img src="{{ seller.profile_image.url }}"
+                             width="55" height="55"
+                             style="object-fit:cover;border-radius:50%;">
+                        {% endif %}
+                    </td>
+
+                    <td>{{ seller.name }}</td>
+                    <td>{{ seller.email }}</td>
+                    <td>{{ seller.phone }}</td>
+                    <td>{{ seller.shop_name }}</td>
+
+                    <td>
+                        {{ seller.address }},
+                        {{ seller.city }},
+                        {{ seller.district }} - {{ seller.pincode }}
+                    </td>
+
+                    <!-- Document Modal Button -->
+                    <td>
+                        <button type="button"
+                                class="btn btn-info btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#documentModal{{ seller.id }}">
+                             View Proof
+                        </button>
+                    </td>
+
+                    <td>{{ seller.created_at|date:"d-m-Y" }}</td>
+
+                    <td>
+
+                
+
+                        <form method="POST"
+                              action="{% url 'reject_seller' seller.id %}"
+                              class="d-inline">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Reject this seller?')">
+                                Reject
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- SHOP PROOF MODAL -->
+
+                <div class="modal fade"
+                     id="documentModal{{ seller.id }}"
+                     tabindex="-1"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+
+                                <h5 class="modal-title">
+                                    Shop Proof - {{ seller.shop_name }}
+                                </h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal">
+                                </button>
+
+                            </div>
+
+                            <div class="modal-body text-center">
+
+                                {% if seller.id_proof %}
+
+                                    {% with file_url=seller.id_proof.url %}
+                                        {% if seller.id_proof.name|lower|slice:"-4:" == ".pdf" %}
+
+                                            <iframe src="{{ file_url }}"
+                                                    width="100%"
+                                                    height="500px"
+                                                    style="border:1px solid #ddd;">
+                                            </iframe>
+
+                                        {% else %}
+
+                                            <img src="{{ file_url }}"
+                                                 class="img-fluid"
+                                                 style="max-height:500px;"
+                                                 alt="Shop Proof">
+
+                                        {% endif %}
+                                    {% endwith %}
+
+                                {% else %}
+
+                                    <p class="text-danger">
+                                        No shop proof uploaded.
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    Close
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+            No approved seller requests available.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

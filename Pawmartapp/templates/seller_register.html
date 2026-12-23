@@ -1,0 +1,669 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-shell">
+
+            <!-- LEFT SIDE -->
+            <aside class="auth-visual"
+                style="--auth-img: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1000&auto=format&fit=crop');">
+
+                <a href="{% url 'index' %}" class="auth-brand">
+                    <span class="mark"><i class="fas fa-paw"></i></span>
+                    <span>Paw<b>Mart</b></span>
+                </a>
+
+                <span class="kicker">Become a seller</span>
+
+                <h2>Grow your pet business with <span>PawMart.</span></h2>
+
+                <p>
+                    Join our seller community and reach more pet lovers.
+                    Register your shop and start your journey with PawMart.
+                </p>
+
+                <ul class="auth-perks">
+
+                    <li>
+                        <span class="ic">
+                            <i class="fas fa-store"></i>
+                        </span>
+                        <div>
+                            <strong>Manage Your Shop</strong>
+                            <span>Manage your shop and products easily.</span>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="ic">
+                            <i class="fas fa-users"></i>
+                        </span>
+                        <div>
+                            <strong>Reach More Customers</strong>
+                            <span>Connect with pet owners and buyers.</span>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="ic">
+                            <i class="fas fa-shield-halved"></i>
+                        </span>
+                        <div>
+                            <strong>Secure Registration</strong>
+                            <span>Your seller details are securely submitted.</span>
+                        </div>
+                    </li>
+
+                </ul>
+
+                <div class="auth-quote">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        Start selling with PawMart and grow your business.
+
+                        <strong>PawMart — Seller Community</strong>
+                    </div>
+                </div>
+
+            </aside>
+
+
+            <!-- RIGHT SIDE FORM -->
+            <div class="auth-form">
+
+                <span class="kicker">Seller Registration</span>
+
+                <h1>Join <span>PawMart</span> as a Seller</h1>
+
+                <p class="lead-sub">
+                    Enter your personal and shop details to register.
+                </p>
+
+
+                <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+
+                <form id="seller-registration-form"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+
+                    <!-- STEP 1: PERSONAL DETAILS -->
+
+                    <div class="step-label">
+                        <span class="num">1</span>
+                        Personal Details
+                    </div>
+
+                    <div class="row g-3 mb-2">
+
+                        <div class="col-12">
+                            <div class="pm-field mb-0">
+
+                                <label for="name">Full Name</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-user lead-ic"></i>
+
+                                    <input type="text"
+                                           id="name"
+                                           name="name"
+                                           placeholder="Enter your full name"
+                                           value="{{ request.POST.name|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="email">Email Address</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-envelope lead-ic"></i>
+
+                                    <input type="email"
+                                           id="email"
+                                           name="email"
+                                           placeholder="you@example.com"
+                                           value="{{ request.POST.email|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="phone">Phone Number</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-mobile-screen lead-ic"></i>
+
+                                    <input type="tel"
+                                           id="phone"
+                                           name="phone"
+                                           placeholder="10-digit number"
+                                           maxlength="10"
+                                           pattern="[0-9]{10}"
+                                           inputmode="numeric"
+                                           value="{{ request.POST.phone|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="password">Password</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-lock lead-ic"></i>
+
+                                    <input type="password"
+                                           id="password"
+                                           name="password"
+                                           placeholder="Minimum 8 characters"
+                                           minlength="8"
+                                           required>
+
+                                    <button type="button"
+                                            class="eye"
+                                            data-target="password">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="confirm_password">
+                                    Confirm Password
+                                </label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-lock lead-ic"></i>
+
+                                    <input type="password"
+                                           id="confirm_password"
+                                           name="confirm_password"
+                                           placeholder="Re-enter password"
+                                           required>
+
+                                    <button type="button"
+                                            class="eye"
+                                            data-target="confirm_password">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+
+                                <div class="match-text" id="matchText"></div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STEP 2: SHOP DETAILS -->
+
+                    <div class="step-label mt-4">
+                        <span class="num">2</span>
+                        Shop Details
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <div class="pm-field mb-0">
+
+                                <label for="shop_name">Shop Name</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-store lead-ic"></i>
+
+                                    <input type="text"
+                                           id="shop_name"
+                                           name="shop_name"
+                                           placeholder="Enter your shop name"
+                                           value="{{ request.POST.shop_name|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="shop_number">Shop Number</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-hashtag lead-ic"></i>
+
+                                    <input type="text"
+                                           id="shop_number"
+                                           name="shop_number"
+                                           placeholder="Enter shop number"
+                                           value="{{ request.POST.shop_number|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="city">City</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-city lead-ic"></i>
+
+                                    <input type="text"
+                                           id="city"
+                                           name="city"
+                                           placeholder="Enter city"
+                                           value="{{ request.POST.city|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="district">District</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-map-location-dot lead-ic"></i>
+
+                                    <input type="text"
+                                           id="district"
+                                           name="district"
+                                           placeholder="Enter district"
+                                           value="{{ request.POST.district|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="pm-field mb-0">
+
+                                <label for="pincode">Pincode</label>
+
+                                <div class="pm-input">
+                                    <i class="fas fa-map-pin lead-ic"></i>
+
+                                    <input type="text"
+                                           id="pincode"
+                                           name="pincode"
+                                           placeholder="6-digit pincode"
+                                           maxlength="6"
+                                           pattern="[0-9]{6}"
+                                           value="{{ request.POST.pincode|default:'' }}"
+                                           required>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-12">
+                            <div class="pm-field mb-0">
+
+                                <label for="address">Full Address</label>
+
+                                <div class="pm-input textarea">
+                                    <i class="fas fa-location-dot lead-ic"></i>
+
+                                    <textarea id="address"
+                                              name="address"
+                                              placeholder="Enter your complete shop address"
+                                              required>{{ request.POST.address|default:'' }}</textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STEP 3: DOCUMENT UPLOAD -->
+
+                    <div class="step-label mt-4">
+                        <span class="num">3</span>
+                        Upload Documents
+                    </div>
+
+                    <div class="row g-3">
+
+
+                        <!-- PROFILE IMAGE -->
+
+                        <div class="col-12">
+
+                            <div class="pm-field mb-0">
+
+                                <label>Shop Owner Profile Image</label>
+
+                                <label class="pm-upload" for="profile_image">
+
+                                    <span class="thumb" id="profilePreview">
+                                        <i class="fas fa-camera"></i>
+                                    </span>
+
+                                    <span>
+                                        <strong id="profileName">
+                                            Upload Profile Image
+                                        </strong>
+
+                                        <small>
+                                            JPG or PNG format
+                                        </small>
+                                    </span>
+
+                                    <span class="browse">Browse</span>
+
+                                    <input type="file"
+                                           id="profile_image"
+                                           name="profile_image"
+                                           accept=".jpg,.jpeg,.png"
+                                           required>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ID PROOF -->
+
+                        <div class="col-12">
+
+                            <div class="pm-field mb-0">
+
+                                <label>Identity Proof</label>
+
+                                <label class="pm-upload" for="id_proof">
+
+                                    <span class="thumb">
+                                        <i class="fas fa-file-shield"></i>
+                                    </span>
+
+                                    <span>
+                                        <strong id="idProofName">
+                                            Upload ID Proof
+                                        </strong>
+
+                                        <small>
+                                            PDF, JPG or PNG format
+                                        </small>
+                                    </span>
+
+                                    <span class="browse">Browse</span>
+
+                                    <input type="file"
+                                           id="id_proof"
+                                           name="id_proof"
+                                           accept=".pdf,.jpg,.jpeg,.png"
+                                           required>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <div class="col-12 mt-4">
+
+                            <button type="submit"
+                                    class="btn-auth"
+                                    id="submitBtn">
+
+                                Register as Seller
+                                <i class="fas fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                <div class="auth-divider">or</div>
+
+                <p class="auth-alt mb-0">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login here</a>
+                </p>
+
+                <div class="secure-note">
+                    <i class="fas fa-shield-halved"></i>
+                    Your information is securely submitted for verification.
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+(function () {
+
+    // Show / Hide Password
+
+    document.querySelectorAll('.eye').forEach(function (btn) {
+
+        btn.addEventListener('click', function () {
+
+            var input = document.getElementById(btn.dataset.target);
+
+            var show = input.type === 'password';
+
+            input.type = show ? 'text' : 'password';
+
+            btn.innerHTML = show
+                ? '<i class="far fa-eye-slash"></i>'
+                : '<i class="far fa-eye"></i>';
+
+        });
+
+    });
+
+
+
+    // Password Match Validation
+
+    var password = document.getElementById('password');
+
+    var confirmPassword = document.getElementById('confirm_password');
+
+    var matchText = document.getElementById('matchText');
+
+
+    function checkPassword() {
+
+        if (!confirmPassword.value) {
+            matchText.textContent = '';
+            return true;
+        }
+
+        var matched = password.value === confirmPassword.value;
+
+        matchText.textContent = matched
+            ? '✓ Passwords match'
+            : '✗ Passwords do not match';
+
+        matchText.style.color = matched ? '#1fb57a' : '#e5484d';
+
+        return matched;
+
+    }
+
+
+    password.addEventListener('input', checkPassword);
+
+    confirmPassword.addEventListener('input', checkPassword);
+
+
+
+    // Phone Number - Digits Only
+
+    var phone = document.getElementById('phone');
+
+    phone.addEventListener('input', function () {
+
+        phone.value = phone.value.replace(/\D/g, '').slice(0, 10);
+
+    });
+
+
+
+    // Pincode - Digits Only
+
+    var pincode = document.getElementById('pincode');
+
+    pincode.addEventListener('input', function () {
+
+        pincode.value = pincode.value.replace(/\D/g, '').slice(0, 6);
+
+    });
+
+
+
+    // Profile Image Preview
+
+    var profileInput = document.getElementById('profile_image');
+
+    profileInput.addEventListener('change', function () {
+
+        var file = profileInput.files[0];
+
+        if (!file) return;
+
+        document.getElementById('profileName').textContent = file.name;
+
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            document.getElementById('profilePreview').innerHTML =
+                '<img src="' + e.target.result + '" alt="">';
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+
+    // ID Proof File Name
+
+    var idInput = document.getElementById('id_proof');
+
+    idInput.addEventListener('change', function () {
+
+        var file = idInput.files[0];
+
+        if (file) {
+
+            document.getElementById('idProofName').textContent = file.name;
+
+        }
+
+    });
+
+
+
+    // Form Submit Validation
+
+    document.getElementById('seller-registration-form')
+        .addEventListener('submit', function (e) {
+
+            if (password.value !== confirmPassword.value) {
+
+                e.preventDefault();
+
+                alert('Passwords do not match.');
+
+                confirmPassword.focus();
+
+                return;
+
+            }
+
+            var btn = document.getElementById('submitBtn');
+
+            btn.disabled = true;
+
+            btn.innerHTML =
+                '<span class="spinner-border spinner-border-sm"></span> Registering...';
+
+        });
+
+})();
+
+</script>
+
+{% endblock %}
